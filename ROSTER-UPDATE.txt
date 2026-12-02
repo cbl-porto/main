@@ -1,0 +1,7 @@
+Updated 2 December 2026
+32 current members, 2 collaborators, 36 former members.
+Existing member identifiers, photos, biographies, publication associations and all publication records preserved.
+Unknown fields left blank. Office and affiliation fields added to profiles.
+Full supplied collaborator/former-member records preserved in directoryRecords in content.js; public lists display only name and affiliation.
+Map pins require confirmed coordinates; the supplied affiliations replace the earlier assumption that everyone is at Porto.
+Replace all package files including content.js to apply this roster. Back up any newer repository edits first. The /main/ URL and repository name need not change.

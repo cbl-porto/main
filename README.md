@@ -1,4 +1,4 @@
-# HPC-MM website — complete recovery package
+# CBL-Porto website — complete recovery package
 
 Start with DEPLOYMENT.md. This is a static website: no build, npm install, or custom Actions workflow is required.
 

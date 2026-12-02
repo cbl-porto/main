@@ -1,4 +1,4 @@
-# Updating HPC-MM photographs
+# Updating CBL-Porto photographs
 
 Photographs are independent files in GitHub, **not** embedded in `content.js`.
 

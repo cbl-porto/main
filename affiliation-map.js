@@ -10,7 +10,14 @@ function groups(d){
  for(const [name,aff] of [...d.members.map(m=>[m.name,m.affiliation]),...fields(d.group.formerMembers),...fields(d.group.collaborators)]){
   if(name&&aff)locations.get(key(aff))?.people.add(name);
  }
- return [...locations.values()].filter(p=>p.people.size);
+ const pins=new Map();
+ for(const place of locations.values()){
+  if(!place.people.size)continue;
+  const coordinate=place.lat+','+place.lon;
+  if(!pins.has(coordinate))pins.set(coordinate,{...place,name:/^FCUP/.test(place.name)?'University of Porto · FCUP':place.name,people:new Set()});
+  for(const name of place.people)pins.get(coordinate).people.add(name);
+ }
+ return [...pins.values()];
 }
 window.HPCMM_AFFILIATION_GROUPS=groups;
 window.HPCMM_AFFILIATION_MAP=(target,d)=>{
