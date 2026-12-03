@@ -48,9 +48,6 @@ window.HPCMM_AFFILIATION_MAP=(target,d)=>{
    [...place[status]].sort((a,b)=>a.localeCompare(b)).forEach(name=>list.append(el('li',name)));info.append(list);
   }
  }
- // Tiny true-location symbols remain separate. Use the visible location index to select
- // institutions whose generous pointer targets overlap at world-map scale.
- const index=el('div');index.className='map-location-index';
  for(const place of places){
   const status=place.current.size?(place.former.size?'mixed':'current'):'former';
   const name=[...place.affiliations].join(' · ');
@@ -59,10 +56,9 @@ window.HPCMM_AFFILIATION_MAP=(target,d)=>{
   button.setAttribute('aria-pressed','false');
   button.style.left=((place.lon+180)/360*100)+'%';button.style.top=((-place.lat+90)/180*100)+'%';
   buttons.push(button);button.addEventListener('click',()=>select(place,button));stage.append(button);
-  const link=el('button',name);link.type='button';link.className='map-location '+status;
-  link.addEventListener('click',()=>select(place,button));index.append(link);
+
  }
- target.append(info,index);
+ target.append(info);
  const note=el('p','Institution locations are approximate; multiple affiliations may appear at more than one location.');note.className='map-note';target.append(note);
 };
 })();

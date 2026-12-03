@@ -2,7 +2,7 @@ Map update: 3 December 2026
 Teal circles: current members and collaborators.
 Orange diamonds: former members.
 Teal with orange outline: shared current and former location.
-Names stay hidden until a dot or location label is clicked.
+Names stay hidden until a dot is clicked.
 Institution coordinates are approximate city-level locations, not exact campuses or personal locations.
 Porto institutions share a location. Dual affiliations get multiple pins.
 Unmapped: Xiaohan and Duvan (unknown affiliation), Oscar Passos (no affiliation), Saulo Luis da Silva (Brazil only), Marc Escola (TCCM programme, campus unresolved).
