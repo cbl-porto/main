@@ -1,0 +1,22 @@
+Map update: 3 December 2026
+Teal circles: current members and collaborators.
+Orange diamonds: former members.
+Teal with orange outline: shared current and former location.
+Names stay hidden until a dot or location label is clicked.
+Institution coordinates are approximate city-level locations, not exact campuses or personal locations.
+Porto institutions share a location. Dual affiliations get multiple pins.
+Unmapped: Xiaohan and Duvan (unknown affiliation), Oscar Passos (no affiliation), Saulo Luis da Silva (Brazil only), Marc Escola (TCCM programme, campus unresolved).
+Sources used to identify institutional cities:
+https://bioinformatics.um6p.ma/
+https://en.nagasaki-u.ac.jp/access/
+https://www.unical.it/
+https://www.ua.pt/stic/contacts
+https://www.dtu.dk/english/about/contact
+https://www.cankaya.edu.tr/universite/iletisim_en.php
+https://www.aau.dk/om-aau/kontakt
+https://rondonia.fiocruz.br/pesquisa/grupos-de-pesquisa/
+https://www.uantwerpen.be/
+https://www.iqtc.ub.edu/cens-eleccions-iqtc/pdi-predoctoral/
+https://www.ucuenca.edu.ec/contactos/
+https://dea.uib.eu/Ubicacio-i-contacte/
+https://www.ehu.eus/

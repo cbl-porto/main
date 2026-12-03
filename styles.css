@@ -65,3 +65,19 @@ h1,h2,h3{text-transform:capitalize}
 .map-pin:hover::after,.map-pin[aria-pressed=true]::after{background:#142d43;box-shadow:0 0 0 1px #fff,0 0 0 3px #176d7955}
 .software-item h3{text-transform:none}
 #molecule-gallery figcaption{display:none}
+
+.map-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.5rem 0;font-size:.85rem}
+.map-legend>span{display:inline-flex;align-items:center;gap:.4rem}
+.map-symbol{display:inline-block;width:7px;height:7px;background:#176d79;border-radius:50%}
+.map-symbol.former{background:#b76128;border-radius:0;transform:rotate(45deg)}
+.map-pin{pointer-events:none}
+.map-pin::after{pointer-events:auto}
+.map-pin.current::after{background:#176d79}
+.map-pin.former::after{background:#b76128;border-radius:0;transform:rotate(45deg)}
+.map-pin.mixed::after{background:#176d79;box-shadow:0 0 0 1px #fff,0 0 0 3px #b76128}
+.map-pin:focus-visible::after{outline:2px solid #142d43;outline-offset:3px}
+.map-location-index{display:flex;flex-wrap:wrap;gap:.2rem .55rem;margin-top:.65rem}
+.map-location{font:inherit;font-size:.8rem;border:0;background:transparent;color:#176d79;text-decoration:underline;padding:.2rem 0;cursor:pointer}
+.map-location.former{color:#985022}
+.map-info h4{margin:.65rem 0 .2rem}
+.map-note{font-size:.8rem;color:#536a7e}
