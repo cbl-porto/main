@@ -81,3 +81,5 @@ h1,h2,h3{text-transform:capitalize}
 .map-location.former{color:#985022}
 .map-info h4{margin:.65rem 0 .2rem}
 .map-note{font-size:.8rem;color:#536a7e}
+
+.publication h3{text-transform:none}

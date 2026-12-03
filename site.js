@@ -6,11 +6,18 @@ const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const link=v=>/^https?:\/\//i.test(v||'')?e(v):'';
 const imageSrc=v=>/^(data:image\/(png|jpeg|webp);base64,|https?:\/\/)/i.test(v||'')||/^[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(v||'')?e(v):'';
 const recent=window.HPCMM_PUBLICATIONS.newest;
+const publicationLink=p=>{
+ const doi=String(p.doi||'').trim().replace(/^doi:\s*/i,'');
+ if(/^10\.\d{4,}\/\S+$/i.test(doi))return link('https://doi.org/'+doi);
+ if(/^https?:\/\/(?:www\.)?orcid\.org(?:[/:?#]|$)/i.test(p.url||''))return '';
+ return link(p.url);
+};
+
 const memberLinks=m=>{const items=[['CIÊNCIAVITAE',m.cienciavitae],['ResearchGate',m.researchgate],['LinkedIn',m.linkedin],['Website',m.website]];let links=/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(m.orcid||'')?`<a href="https://orcid.org/${e(m.orcid)}">ORCID ↗</a>`:'';links+=items.filter(([,url])=>link(url)).map(([name,url])=>`<a href="${link(url)}">${name} ↗</a>`).join('');if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email||''))links+=`<a href="mailto:${e(m.email)}">${e(m.email)}</a>`;return links?`<div class="member-links">${links}</div>`:'';};
 const portrait=m=>m.photo&&imageSrc(m.photo.src)?`<img class="member-photo" src="${imageSrc(m.photo.src)}" alt="${e(m.photo.alt||m.name)}" loading="${document.body.dataset.page==='home'?'lazy':'eager'}" decoding="async">`:'';
 const mark=v=>v?' · Placeholder':'';
 const photo=(item,group=false)=>`<figure class="${group?'group-photo':'hero-art'}">${imageSrc(item.src)?`<img src="${imageSrc(item.src)}" alt="${e(item.alt)}" ${group?'loading="lazy" decoding="async"':'fetchpriority="high" decoding="async"'}>`:`<div class="group-image-placeholder"><span>${group?'Group photograph':'Cover research image'}</span><small>Image to be added</small></div>`}<figcaption>${e(item.caption)}</figcaption></figure>`;
-const pubs=items=>items.map(p=>`<article class="publication" id="${e(p.id)}" data-topic="${e(p.topic)}"><span class="pub-year">${e(p.publicationDate?.slice(0,4)||p.year)}</span><div><p class="eyebrow">${e(p.topic)}${mark(p.placeholder)}</p><h3>${e(p.title)}</h3><p>${e(p.authors)}</p>${p.abstract?`<details><summary>Read abstract <span>+</span></summary><p>${e(p.abstract)}</p></details>`:''}${link(p.url)?`<a class="text-link" href="${link(p.url)}">View publication ↗</a>`:''}</div></article>`).join('');
+const pubs=items=>items.map(p=>`<article class="publication" id="${e(p.id)}" data-topic="${e(p.topic)}"><span class="pub-year">${e(p.publicationDate?.slice(0,4)||p.year)}</span><div><p class="eyebrow">${e(p.topic)}${mark(p.placeholder)}</p><h3>${window.HPCMM_PUBLICATIONS.formatText(p.title)}</h3><p>${window.HPCMM_PUBLICATIONS.formatText(p.authors)}</p>${p.abstract?`<details><summary>Read abstract <span>+</span></summary><p>${window.HPCMM_PUBLICATIONS.formatText(p.abstract)}</p></details>`:''}${publicationLink(p)?`<a class="text-link" href="${publicationLink(p)}">View publication ↗</a>`:''}</div></article>`).join('');
 const publicationYear=p=>window.HPCMM_PUBLICATIONS.dateKey(p).slice(0,4)||'Undated';
 const yearPubs=(items,previousYear='')=>items.map(p=>{const year=publicationYear(p);const title=year!==previousYear?`<h3 class="publication-year-heading">${e(year)}</h3>`:'';previousYear=year;return title+pubs([p]);}).join('');
 const heading=(title,note='')=>`<div class="section-heading"><h2>${e(title)}</h2>${note?`<p>${e(note)}</p>`:''}</div>`;
